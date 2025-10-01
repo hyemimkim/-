@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="pointViewModel"
+            type="com.capstone.viewmodel.PointViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:transitionGroup="true"
+        android:backgroundTint="@color/white">
+
+        <!-- 툴바 -->
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbarBoardList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:minHeight="?attr/actionBarSize"
+            android:theme="?attr/actionBarTheme"
+            app:titleCentered="true"
+            app:title="포인트 내역"
+            app:navigationIcon="@{pointViewModel.toolbarSearchOnNavigationIcon}"
+            onNavigationClickSearch="@{pointViewModel.pointFragment}"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- 리사이클러뷰: 툴바 아래 꽉 채우기 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewBoardListMain"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:clipToPadding="false"
+            app:layout_constraintTop_toBottomOf="@id/toolbarBoardList"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- 비어 있을 때 중앙에 표시되는 텍스트 -->
+        <TextView
+            android:id="@+id/textViewHomeEmptyProduct"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="데이터가 없습니다"
+            android:textAlignment="center"
+            android:textSize="14sp"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- 로딩 중일 때 중앙에 표시되는 프로그레스바 -->
+        <ProgressBar
+            android:id="@+id/progressViewPagerProduct"
+            style="?android:attr/progressBarStyleLargeInverse"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

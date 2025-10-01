@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable
+            name="donWriteViewModel"
+            type="com.capstone.viewmodel.DonWriteViewModel" />
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:transitionGroup="true"
+        android:backgroundTint="@color/white">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:minHeight="?attr/actionBarSize"
+            android:theme="?attr/actionBarTheme"
+            app:navigationIcon="@drawable/ic_back_24dp"
+            app:title="기부 게시글 작성"
+            app:titleCentered="true"
+            app:onNavigationClickAddProduct="@{donWriteViewModel.donWriteFragment}"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="20dp"
+            android:background="@color/white">
+
+
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/buttonGroupBoardModifyType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:checkedButton="@id/buttonHome1"
+                app:onButtonCheckedChangeModify="@{donWriteViewModel.donWriteFragment}"
+                app:selectionRequired="true"
+                app:singleSelection="true"
+                android:backgroundTint="@color/bottom_nav_color">
+
+                <Button
+                    android:id="@+id/buttonHome1"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="전국" />
+
+                <Button
+                    android:id="@+id/buttonHome2"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="내 지역 한정" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="사진 선택"
+                android:layout_marginTop="10dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/shape_camera">
+
+                    <ImageButton
+                        android:id="@+id/imageButtonBoardWrite"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginTop="5dp"
+                        android:background="@color/white"
+                        android:src="@drawable/ic_camera_24dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="2dp"
+                        android:layout_marginEnd="2dp"
+                        android:padding="2dp"
+                        android:text="이미지 선택"
+                        android:textSize="8dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/imageButtonBoardWrite" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp">
+
+                    <ImageView
+                        android:id="@+id/imageView1BoardWrite"
+                        android:layout_width="42dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/shape_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/imageView1BoardWriteDelete"
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginEnd="4dp"
+                        android:src="@drawable/ic_baseline_clear_24"
+                        app:layout_constraintEnd_toEndOf="@id/imageView1BoardWrite"
+                        app:layout_constraintTop_toTopOf="@id/imageView1BoardWrite" />
+
+                    <ImageView
+                        android:id="@+id/imageView2BoardWrite"
+                        android:layout_width="42dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/shape_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/imageView1BoardWrite"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/imageView2BoardWriteDelete"
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginEnd="4dp"
+                        android:src="@drawable/ic_baseline_clear_24"
+                        app:layout_constraintEnd_toEndOf="@id/imageView2BoardWrite"
+                        app:layout_constraintTop_toTopOf="@id/imageView2BoardWrite" />
+
+                    <ImageView
+                        android:id="@+id/imageView3BoardWrite"
+                        android:layout_width="42dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/shape_text"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/imageView2BoardWrite"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/imageView3BoardWriteDelete"
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginEnd="4dp"
+                        android:src="@drawable/ic_baseline_clear_24"
+                        app:layout_constraintEnd_toEndOf="@id/imageView3BoardWrite"
+                        app:layout_constraintTop_toTopOf="@id/imageView3BoardWrite" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </LinearLayout>
+
+            <Spinner
+                android:id="@+id/spinnerCategory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="0dp" />
+
+
+
+            <EditText
+                android:id="@+id/editTextBoardWriteTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/shape_text"
+                android:hint="제목"
+                android:maxLines="2"
+                android:padding="10dp"
+                android:text="@={donWriteViewModel.editTextBoardWriteTitleText}"/>
+
+
+
+            <EditText
+                android:id="@+id/editTextBoardWritePoint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/shape_text"
+                android:hint="포인트"
+                android:digits="@string/digit_value_onlyNo"
+                android:singleLine="true"
+                android:maxLines="1"
+                android:padding="10dp"
+                android:text="@={donWriteViewModel.editTextBoardWritePointText}"/>
+
+            <EditText
+                android:id="@+id/editTextBoardWrite"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/shape_text"
+                android:gravity="top|start"
+                android:hint="내용"
+                android:padding="10dp"
+                android:text="@={donWriteViewModel.editTextBoardWriteText}"/>
+
+            <Button
+                android:id="@+id/buttonBoardWrite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginTop="20dp"
+                android:text="등록하기"
+                android:backgroundTint="@color/bottom_nav_color"
+                android:onClick="@{() -> donWriteViewModel.buttonBoardWriteOnClick()}"/>
+
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progressViewPagerProduct"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+    </FrameLayout>
+</layout>

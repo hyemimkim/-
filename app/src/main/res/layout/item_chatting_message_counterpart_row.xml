@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable
+            name="itemChattingMessageCounterpartRowViewModel"
+            type="com.capstone.viewmodel.ItemChattingMessageCounterpartRowViewModel" />
+    </data>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="3dp"
+        tools:context="com.capstone.ui.ChatFragment">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:padding="10dp">
+
+
+        <TextView
+            android:id="@+id/textView_item_chatting_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_rect_white_r15"
+            android:maxWidth="256dp"
+            android:padding="10dp"
+            android:text="네 안녕하세요~\n세차 가능하고\n원하시는 시간대랑 장소 말씀해주시면 됩니다~"
+            android:textAlignment="textStart" />
+
+        <TextView
+            android:id="@+id/textView_item_chatting_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="09.04"
+            app:layout_constraintEnd_toEndOf="@+id/textView_item_chatting_message"
+            app:layout_constraintTop_toBottomOf="@+id/textView_item_chatting_message" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </LinearLayout>
+
+</layout>

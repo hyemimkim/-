@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <variable
+            name="rowTipViewModel"
+            type="com.capstone.viewmodel.RowTipViewModel" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/picture_rounded_corners"
+        android:orientation="horizontal"
+        android:padding="5dp"
+        android:transitionGroup="true">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/textViewRowBoardListTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@{rowTipViewModel.textViewRowTipTitleText}"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
+        <TextView
+            android:id="@+id/textViewRowBoardListNickName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@{rowTipViewModel.textViewRowTipNameText}" />
+
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/imageViewRowBoardImage"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="0dp"
+            android:scaleType="fitXY"
+            android:background="@drawable/picture_rounded_corners"
+            android:clipToOutline="true" />
+    </LinearLayout>
+</layout>
+

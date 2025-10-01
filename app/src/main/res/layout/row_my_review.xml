@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="rowMyReviewViewModel"
+            type="com.capstone.viewmodel.RowMyReviewViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:background="@drawable/picture_rounded_corners">
+
+
+        <!-- 이미지 왼쪽 -->
+
+        <!-- 오른쪽 텍스트 레이아웃 -->
+
+        <ImageView
+            android:id="@+id/imageViewSearchProduct"
+            android:layout_width="53dp"
+            android:layout_height="53dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/picture_rounded_corners"
+            android:clipToOutline="true"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.049" />
+
+        <LinearLayout
+            android:id="@+id/textLayout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="5dp"
+            app:layout_constraintStart_toEndOf="@id/imageViewSearchProduct"
+            app:layout_constraintTop_toTopOf="@id/imageViewSearchProduct"
+            app:layout_constraintBottom_toTopOf="@id/divider">
+
+            <TextView
+                android:id="@+id/textViewSearchProductName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@{rowMyReviewViewModel.textViewProductNameText}"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:textSize="17sp" />
+
+            <TextView
+                android:id="@+id/textViewSearchProductPrice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@{rowMyReviewViewModel.textViewProductContentText}"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- 연한 회색선 -->
+
+        <!-- 별점과 텍스트 수직 배치 -->
+        <View
+            android:id="@+id/divider"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="38dp"
+            android:background="@android:color/white"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textLayout" />
+
+        <LinearLayout
+            android:id="@+id/ratingLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.498"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/divider"
+            android:gravity="center_horizontal" >
+
+            <RatingBar
+                android:id="@+id/ratingBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:numStars="5"
+                android:rating="@{rowMyReviewViewModel.ratingValue}"
+                android:scaleX="0.8"
+                android:scaleY="0.8"
+                android:progressTint="@color/pickupDone"
+                android:progressBackgroundTint="@color/gray"/>
+
+            <TextView
+                android:id="@+id/textViewRating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@{rowMyReviewViewModel.ratingText}"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                android:textSize="18sp" />
+
+
+        </LinearLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

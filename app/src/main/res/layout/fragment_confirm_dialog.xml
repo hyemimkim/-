@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="confirmDialogViewModel"
+            type="com.capstone.viewmodel.ConfirmDialogViewModel" />
+    </data>
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/view_round_white_dialog"
+        android:gravity="center"
+        android:minWidth="270dp"
+        android:padding="20dp">
+
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="7dp" />
+
+        <TextView
+            android:id="@+id/pickupLocationName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="#00696B"
+            android:textSize="27sp"
+            android:textStyle="bold"
+            android:text="@{confirmDialogViewModel.pickupLocationNameText}" />
+
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="10dp" />
+
+        <TextView
+            android:id="@+id/pickupLocationDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:inputType="textMultiLine"
+            android:maxLines="2"
+            android:minHeight="1dp"
+            android:text="@{confirmDialogViewModel.pickupLocationDetailText}"
+            android:textSize="18sp" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="5dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:weightSum="2"
+            android:layout_alignParentBottom="true">
+
+            <android.widget.Button
+                android:id="@+id/buttonLoginFragmentSign"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/button_round_activated"
+                android:backgroundTint="#00696B"
+                android:text="글 상세보기"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                tools:cornerRadius="10dp"
+                android:layout_weight="1"
+                android:onClick="@{(view) -> confirmDialogViewModel.pickupLocationCallOnClick()}"/>
+
+            <android.widget.Button
+                android:id="@+id/buttonLoginFragmentSignIn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="@drawable/button_round_activated"
+                android:backgroundTint="#00696B"
+                android:text="닫기"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                tools:cornerRadius="10dp"
+                android:layout_weight="1"
+                android:onClick="@{(view) -> confirmDialogViewModel.pickupLocationCloseOnClick()}"/>
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+</layout>

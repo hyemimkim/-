@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- BottomNavigationView 아이콘 색상 -->
+
+    <style name="BottomNavStyle" parent="Widget.MaterialComponents.BottomNavigationView">
+        <!-- 텍스트 색상 상태별로 지정 -->
+        <item name="itemTextColor">@color/bottom_nav_color</item>
+        <!-- 아이콘 색상 상태별로 지정 -->
+        <item name="itemIconTint">@color/bottom_nav_color</item>
+    </style>
+
+    <!-- 탭레이아웃 text size -->
+    <style name="tab_text" parent="TextAppearance.Design.Tab">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="ToolBarWhiteIcon" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- 툴바 아이콘 색상을 흰색으로 설정 -->
+        <item name="colorControlNormal">@android:color/white</item>
+    </style>
+
+
+    <!-- 레이팅바 금색으로 채우기-->
+    <style name="RatingBar" parent="Theme.AppCompat">
+        <item name="colorControlNormal">@color/gray</item>
+        <item name="colorControlActivated">@color/pickupDone</item>
+    </style>
+
+
+
+
+</resources>

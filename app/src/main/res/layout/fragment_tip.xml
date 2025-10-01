@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="tipViewModel"
+            type="com.capstone.viewmodel.TipViewModel" />
+    </data>
+
+    <!-- 최상위 ConstraintLayout 사용 -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:transitionGroup="true">
+
+        <!-- Toolbar -->
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbarBoardList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:minHeight="?attr/actionBarSize"
+            android:theme="?attr/actionBarTheme"
+            app:titleCentered="true"
+            app:title="팁 게시판"
+            app:menu="@menu/menu_board_list_searchbar"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <!-- 검색 버튼 -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonHomeSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/button_round_activated"
+            android:backgroundTint="#DEE4E3"
+            android:drawableStart="@drawable/search_24px"
+            android:drawablePadding="10dp"
+            android:onClick="@{(view)->tipViewModel.buttonHomeSearchOnClick()}"
+            android:paddingStart="10dp"
+            android:text="검색어를 입력해 보세요"
+            android:textAlignment="viewStart"
+            android:textColor="#888C8C"
+            android:textSize="16sp"
+            app:layout_constraintTop_toBottomOf="@id/toolbarBoardList"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewBoardListMain"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="20dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:clipToPadding="false"
+            app:layout_constraintTop_toBottomOf="@id/buttonHomeSearch"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/textViewHomeEmptyProduct"/>
+
+        <!-- 빈 텍스트 뷰 (데이터가 없을 때 표시) -->
+        <TextView
+            android:id="@+id/textViewHomeEmptyProduct"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAlignment="center"
+            android:textSize="14sp"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- ProgressBar (로딩 표시) -->
+        <ProgressBar
+            android:id="@+id/progressViewPagerProduct"
+            style="?android:attr/progressBarStyleLargeInverse"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

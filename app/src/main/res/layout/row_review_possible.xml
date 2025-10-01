@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="rowReviewPossibleViewModel"
+            type="com.capstone.viewmodel.RowReviewPossibleViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:background="@drawable/picture_rounded_corners">
+
+        <!-- 이미지 왼쪽 -->
+        <ImageView
+            android:id="@+id/imageViewSearchProduct"
+            android:layout_width="53dp"
+            android:layout_height="53dp"
+            android:scaleType="centerCrop"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/picture_rounded_corners"
+            android:clipToOutline="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- 오른쪽 텍스트 레이아웃 -->
+        <LinearLayout
+            android:id="@+id/textLayout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintStart_toEndOf="@id/imageViewSearchProduct"
+            app:layout_constraintEnd_toStartOf="@id/reviewButton"
+            app:layout_constraintTop_toTopOf="@id/imageViewSearchProduct"
+            app:layout_constraintBottom_toBottomOf="@id/imageViewSearchProduct"
+            android:layout_marginEnd="20dp"
+            android:layout_marginStart="20dp">
+
+            <TextView
+                android:id="@+id/textViewSearchProductName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{rowReviewPossibleViewModel.textViewProductNameText}"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:textSize="17sp"
+                android:ellipsize="end"
+                android:maxLines="2" />
+
+            <TextView
+                android:id="@+id/textViewSearchProductPrice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{rowReviewPossibleViewModel.textViewProductContentText}"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                android:textSize="13sp"
+                android:maxLines="1"
+                android:ellipsize="end"/>
+        </LinearLayout>
+
+        <!-- 오른쪽 끝 버튼 -->
+        <Button
+            android:id="@+id/reviewButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="리뷰 작성"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginEnd="3dp"
+            android:backgroundTint="@color/bottom_nav_color" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
